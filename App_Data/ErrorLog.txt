@@ -1,0 +1,83 @@
+28/05/2024 2:10:46 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 130
+----------------------------------------
+28/05/2024 2:12:13 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 130
+----------------------------------------
+28/05/2024 2:12:19 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 130
+----------------------------------------
+28/05/2024 2:13:07 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 130
+----------------------------------------
+28/05/2024 2:17:16 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 127
+----------------------------------------
+28/05/2024 2:18:28 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 127
+----------------------------------------
+28/05/2024 2:18:49 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 127
+----------------------------------------
+28/05/2024 2:27:45 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 136
+----------------------------------------
+28/05/2024 2:27:53 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 136
+----------------------------------------
+28/05/2024 2:28:02 SA: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.Collections.ArrayList.get_Item(Int32 index)
+   at System.Web.UI.WebControls.DataKeyArray.get_Item(Int32 index)
+   at UserUI_cart.TxtSoLuong_TextChanged(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 136
+----------------------------------------
+28/05/2024 2:29:17 SA: System.NullReferenceException: Object reference not set to an instance of an object.
+   at ASP.userui_cart_ascx.__DataBinding__control19(Object sender, EventArgs e) in d:\CLM-Fashion-main\UserUI\cart.ascx:line 66
+   at System.Web.UI.Control.OnDataBinding(EventArgs e)
+   at System.Web.UI.WebControls.ListControl.OnDataBinding(EventArgs e)
+   at System.Web.UI.WebControls.ListControl.PerformSelect()
+   at System.Web.UI.WebControls.BaseDataBoundControl.DataBind()
+   at System.Web.UI.Control.DataBindChildren()
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.Control.DataBind()
+   at System.Web.UI.Control.DataBindChildren()
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.Control.DataBind()
+   at System.Web.UI.WebControls.GridView.CreateRow(Int32 rowIndex, Int32 dataSourceIndex, DataControlRowType rowType, DataControlRowState rowState, Boolean dataBind, Object dataItem, DataControlField[] fields, TableRowCollection rows, PagedDataSource pagedDataSource)
+   at System.Web.UI.WebControls.GridView.CreateChildControls(IEnumerable dataSource, Boolean dataBinding)
+   at System.Web.UI.WebControls.CompositeDataBoundControl.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.GridView.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.DataBoundControl.OnDataSourceViewSelectCallback(IEnumerable data)
+   at System.Web.UI.DataSourceView.Select(DataSourceSelectArguments arguments, DataSourceViewSelectCallback callback)
+   at System.Web.UI.WebControls.DataBoundControl.PerformSelect()
+   at System.Web.UI.WebControls.BaseDataBoundControl.DataBind()
+   at System.Web.UI.WebControls.GridView.DataBind()
+   at UserUI_cart.LoadCart() in d:\CLM-Fashion-main\UserUI\cart.ascx.cs:line 46
+----------------------------------------

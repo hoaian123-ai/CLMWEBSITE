@@ -1,0 +1,294 @@
+:root {
+    --main-bg-color: #414e66;
+    --sub-bg-color: #f2f7fb;
+    --top-height: 70px;
+    --main-transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: unset;
+}
+
+li {
+    list-style: none;
+}
+.flex-box{
+    display:flex;
+
+}
+
+.row-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr; /* Đảm bảo sidebar có độ rộng cố định và nội dung chính chiếm phần còn lại */
+    height: 100vh; /* Đảm bảo lưới bao phủ toàn bộ chiều cao */
+}
+.main-btn {
+    display: inline-block; /* Sử dụng inline-block để nút chỉ chiếm phần diện tích cần thiết */
+    padding: 8px 16px; /* Điều chỉnh khoảng trắng bên trong nút */
+    font-size: 14px; /* Điều chỉnh cỡ chữ */
+    font-weight: bold; /* Tăng độ đậm cho chữ */
+    text-align: center;
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.main-btn:hover {
+    background-color: #0056b3;
+}
+
+
+
+/* Sidebar */
+.admin-sidebar {
+    height: 100%;
+    background-color: var(--main-bg-color);
+    width: 100%;
+}
+
+.admin-sidebar-top {
+    text-align: center;
+    height: var(--top-height);
+    border-bottom: 1px solid gray;
+    padding: 30px 0 0 30px;
+}
+
+.admin-sidebar-content-ul-li-a {
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Để đặt khoảng cách giữa nội dung và icon */
+    align-items: center; /* Để căn giữa theo trục dọc */
+    padding: 10px; /* Thêm khoảng đệm để dễ nhìn hơn */
+    text-decoration: none; /* Loại bỏ gạch chân của liên kết */
+    color: inherit; /* Giữ nguyên màu chữ hiện tại */
+}
+
+/* Căn chỉnh biểu tượng cuối cùng (icon) ở giữa theo chiều dọc */
+.admin-sidebar-content > ul > li > a i:last-child {
+    margin-left: auto; /* Đẩy biểu tượng cuối cùng về phía bên phải */
+    display: flex;
+    align-items: center; /* Căn giữa theo trục dọc */
+}
+
+.admin-sidebar-content-ul-li a i {
+    margin-right: 6px;
+}
+
+.admin-sidebar-content-ul-li {
+    padding: 6px;
+    transition: all 0.3s ease;
+}
+
+.admin-sidebar-content-ul-li:hover {
+    background-color: black;
+}
+
+.admin-sidebar-content {
+    padding: 30px 0 0 30px;
+    color: whitesmoke;
+}
+
+.sub-menu {
+    height: 0;
+    overflow: hidden;
+    transition: var(--main-transition);
+}
+
+.sub-menu.active {
+    height: 80px;
+}
+
+.sub-menu li:hover a {
+    color: brown;
+}
+
+/* Content */
+.admin-content {
+    background-color: var(--sub-bg-color);
+    padding: 20px; /* Thêm padding để nội dung không sát lề */
+}
+.admin-content-top{
+    display:flex;
+    justify-content: space-between;
+    height: var(--top-height);
+    border-bottom: 1px solid gray;
+    padding:0 12px;
+}
+.admin-content-top .flex-box{
+    height:50px;
+    align-items: center;
+}
+.admin-content-top i{
+    margin-right: 12px;
+    cursor: pointer;
+}
+.admin-content-top-right ul li:last-child p{
+    cursor:pointer;
+}
+.admin-content-top-right ul li:first-child i{
+    position:relative;
+}
+.admin-content-top-right ul li:first-child i::after{
+    position:absolute;
+    content: attr(number);
+    height:20px;
+    width:20px;
+    display:flex;
+    background-color: #1cafee;
+    border-radius: 50%;
+    top:-12px;
+    right:-12px;
+    color:whitesmoke;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+.admin-content-top-right ul li:nth-child(2) i{
+    position:relative;
+}
+.admin-content-top-right ul li:nth-child(2)  i::after{
+    position:absolute;
+    content: attr(number);
+    height:20px;
+    width:20px;
+    display:flex;
+    background-color: #f8355f;
+    border-radius: 50%;
+    top:-12px;
+    right:-12px;
+    color:whitesmoke;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+.admin-content-main-title h1 
+{
+    padding:12px;
+    font-weight: 500;
+    
+}
+/* Sản phẩm Add */
+.admin-content-main {
+    max-width:100%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.admin-content-main-title {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.admin-content-main-title h1 {
+    font-size: 24px;
+}
+
+
+
+/* CSS cho input và textarea */
+.admin-content-main-title-content input[type="text"] {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* CSS cho button khi hover */
+.admin-content-main-title-content .main-btn:hover {
+    background-color: #0056b3;
+}
+
+/* CSS cho phần ảnh */
+.admin-content-main-title-content-image {
+    margin-top: 20px;
+}
+
+/* CSS cho phần hiển thị ảnh */
+.admin-content-main-title-content-image .image-show {
+    margin-top: 10px;
+}
+
+/* CSS cho input file */
+.admin-content-main-title-content-image input[type="file"] {
+    display: none;
+}
+
+.admin-content-main-title-content-image label {
+    display: block;
+    background-color: #000000;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    width: fit-content;
+    margin-bottom: 10px;
+}
+
+.admin-content-main-title-content-image label:hover {
+    background-color: #0056b3;
+}
+.ck.ck-editor__main>.ck-editor__editable:not(.ck-focused) {
+    height: 200px;
+    margin-bottom: 20px;
+}
+/*Sản phẩm list*/
+.admin-content-main-title-content-product_list td{
+    padding:10px;
+}
+.admi
+.admin-content-main-title-content-product_list table{
+    width:100%;
+    padding:12px 0px;
+
+}
+.admin-content-main-title-content-product_list table,th,td{
+    text-align: center;
+}
+.admin-content-main-title-content-product_list-edit{
+    background-color: #000000;
+    color:#fff;
+    margin:7px;
+    padding:10px;
+}
+.admin-content-main-title-content-product_list-edit:hover{
+    background-color: #4c44f5;
+    color:#fff;
+}
+/*list đơn hàng*/
+.admin-content-main-title-content-order_list td{
+    padding:10px;
+}
+.admin-content-main-title-content-order_list table{
+    width:100%;
+    padding:12px 0px;
+    
+}
+.admin-content-main-title-content-order_list table,th,td{
+    text-align: center;
+   
+}
+.admin-content-main-title-content-order_list-edit{
+    background-color: #000000;
+    color:#fff;
+    margin:7px;
+    padding:5px;
+}
+.admin-content-main-title-content-order_list-edit:hover{
+    background-color: #4c44f5;
+    color:#fff;
+}

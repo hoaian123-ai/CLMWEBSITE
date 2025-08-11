@@ -1,0 +1,452 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="admin.master.cs" Inherits="Admin_admin" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets-admin/css/style.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Admin</title>
+    <!-- fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- icon -->
+        <link
+            rel="stylesheet"
+            href="/assets/icon/themify-icons/themify-icons.css"
+        />
+
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        />
+
+       <!-- favicon -->
+        <link
+            rel="apple-touch-icon"
+            sizes="57x57"
+            href="/assets/favicon/apple-icon-57x57.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="60x60"
+            href="/assets/favicon/apple-icon-60x60.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="72x72"
+            href="/assets/favicon/apple-icon-72x72.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="76x76"
+            href="/assets/favicon/apple-icon-76x76.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="114x114"
+            href="/assets/favicon/apple-icon-114x114.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="120x120"
+            href="/assets/favicon/apple-icon-120x120.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="144x144"
+            href="/assets/favicon/apple-icon-144x144.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="152x152"
+            href="/assets/favicon/apple-icon-152x152.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/assets/favicon/apple-icon-180x180.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="192x192"
+            href="/assets/favicon/android-icon-192x192.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/assets/favicon/favicon-32x32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="96x96"
+            href="/assets/favicon/favicon-96x96.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/assets/favicon/favicon-16x16.png"
+        />
+        <link rel="manifest" href="/assets/favicon/manifest.json" />
+        <meta name="msapplication-TileColor" content="#ffffff" />
+        <meta
+            name="msapplication-TileImage"
+            content="/assets/favicon/ms-icon-144x144.png"
+        />
+        <meta name="theme-color" content="#ffffff" />
+
+    <style>
+        .row-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr !important;
+            height: 100vh;
+        }
+        .sub-menu.active {
+            min-height: 100px;
+        }
+        .admin-sidebar {
+            height: 100%;
+            background-color: var(--main-bg-color);
+            width: 100%;
+        }
+
+        .chat-box {
+            width: 374px;
+            height: 540px;
+            overflow-y: scroll;
+            border: 1px solid #ccc;
+            padding: 10px;
+            display: none; 
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            background: white;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .chat-header {
+            position: sticky;
+            width: 100%;
+            top: 0;
+            font-weight: bold;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+        }
+
+        .sender {
+            font-weight: bold;
+        }
+
+
+        .chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-size: 24px;
+            text-align: center;
+            line-height: 50px;
+            cursor: pointer;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        button#chatButton {
+            width: 78px;
+            height: 78px;
+            font-size: 3rem;
+        }
+
+        #chatBox {
+            position: fixed;
+            bottom: 20px; 
+            right: 0;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #messageText {
+            width: 80%; 
+            padding: 5px;
+            left: 0;
+            margin-bottom: 0;
+        }
+
+        #sendMessageBtn {
+            width:20%;
+            text-align:center
+        }
+        
+        .chat-sticky {
+            position: sticky;
+            bottom: 0;
+            right: 0px;
+            width: 344px;
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+        }
+        .admin-sidebar-top {
+            text-align: center;
+            height: var(--top-height);
+            border-bottom: 1px solid gray;
+            padding: 30px !important;
+        }
+
+        div#chatContent {
+            height: 84%;
+        }
+       input#btnDangXuat {
+            background: lightblue;
+            border-radius: 999px;
+            width: 89%;
+            height: 38px;
+            margin: 0 auto;
+            border: 1px solid darkblue;
+        }
+ </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <section class="admin">
+        <div class="row-grid">
+            <div class="admin-sidebar">
+                <div class="admin-sidebar-top">
+                    <a style="font-size: 2rem; font-weight: 600; text-decoration: none; color: black !important" href="/Admin/Admin_Index.aspx">C-L-M</a>
+                </div>
+                <div class="admin-sidebar-content">
+                    <ul class="admin-sidebar-content-ul">
+                        <li class="admin-sidebar-content-ul-li">
+                             <a href="/Admin/Admin_Index.aspx" class="admin-sidebar-content-ul-li-a">DashBoard<i class="ri-add-box-line"></i></a>
+                            <ul class="sub-menu">
+                                <div class="sub-menu-items">
+                                    <li><a href="DanhSachSanPham.aspx"><i class="ri-arrow-right-s-fill"></i>Danh sách sản phẩm</a></li>
+                                </div>
+
+                                <div class="sub-menu-items">
+                                    <li><a href="DanhSachTaiKhoan.aspx"><i class="ri-arrow-right-s-fill"></i>Danh sách tài khoản</a></li>
+                                </div>
+
+                                <div class="sub-menu-items">
+                                    <li><a href="Statistical.aspx"><i class="ri-arrow-right-s-fill"></i>Thống kê</a></li>
+                                </div>
+                            </ul>
+                        </li>
+                        <li class="admin-sidebar-content-ul-li">
+                            <a href="" class="admin-sidebar-content-ul-li-a">Danh sách<i class="ri-add-box-line"></i></a>
+                            <ul class="sub-menu">
+                                <div class="sub-menu-items">
+                                    <li><a href="DanhSachDonHang.aspx"><i class="ri-arrow-right-s-fill"></i>Danh sách đơn hàng</a></li>
+                                </div>
+                                <div class="sub-menu-items">
+                                    <li><a href="DanhSachLienHe.aspx"><i class="ri-arrow-right-s-fill"></i>Danh sách liên hệ</a></li>
+                                </div>
+                            </ul>
+                        </li>
+                        <li class="admin-sidebar-content-ul-li">
+                            <a href="" class="admin-sidebar-content-ul-li-a">Sản phẩm<i class="ri-add-box-line"></i></a>
+                            <ul class="sub-menu">
+                                <div class="sub-menu-items">
+                                    <li><a href="ThemSanPham.aspx"><i class="ri-arrow-right-s-fill"></i>Thêm</a></li>
+                                    <li><a href="SuaSanPham.aspx"><i class="ri-arrow-right-s-fill"></i>Sửa</a></li>
+                                    <li><a href="XoaSanPham.aspx"><i class="ri-arrow-right-s-fill"></i>Xóa</a></li>
+                                </div>
+                            </ul>
+                        </li>
+                    </ul>
+                        <form id="form1" runat="server">
+                        <asp:Button ID="btnDangXuat" runat="server" Text="Đăng Xuất" OnClick="btnDangXuat_Click" />
+
+                </div>
+            </div>
+            <div class="admin-content">
+                <div class="admin-content-top">
+                    <div class="admin-content-top-left">
+                        <ul class="flex-box">
+                            <li><i class="ri-search-2-line"></i></li>
+                            <li><i class="ri-drag-move-2-line"></i></li>
+                        </ul>
+                    </div>
+                    <div class="admin-content-top-right">
+                        <ul class="flex-box">
+                            <li><a><i class="ri-megaphone-fill" number="3"></i></a></li>
+                            <li><a><i class="ri-mail-fill" number="5"></i></a></li>
+                            <li>
+                                <p>admin<i class="ri-arrow-down-double-fill"></i></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="admin-content-main">
+                    <div class="admin-content-main-title-content">
+                            <div>
+                        <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
+                            <div class="container">
+                                <div class="chat-box" id="chatBox">
+                                    <div class="chat-header">Cộng đồng CLM-FASHION</div>
+                                    <div id="chatContent" class="chat-content"></div>
+                                        <div class="chat-sticky">
+                                            <input type="text" id="messageText" class="chat-input" placeholder="Type your message..."/>
+                                            <button type="button" id="sendMessageBtn" class="btn btn-primary">Gửi</button>
+                                        </div>
+                                </div>
+                                <button type="button" class="chat-button" id="chatButton">💬</button>
+                            </div>
+                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                </asp:ContentPlaceHolder>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="/assets-admin/js/script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '/User/User_UI/ChatSirvice.aspx/IsUserLoggedIn',
+            method: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                if (response.d) {
+                    $('#chatButton').show();
+                    $(document).click(function (e) {
+                        if (!$(e.target).closest('#chatBox').length && !$(e.target).is('#chatButton')) {
+                            $('#chatButton').show();
+                        }
+                    });
+                    $('#chatButton').css('display', 'block');
+                } else {
+                    $('#chatButton').hide();
+                    $('#chatBox').css('display', 'none');
+                    $('#chatButton').css('display', 'none');
+                }
+            },
+            error: function (error) {
+                console.error("Error checking login status:", error);
+            }
+        });
+
+        $('#chatButton').click(function () {
+            $('#chatBox').show();
+            $('#chatButton').hide();
+        });
+
+        // Xử lý sự kiện khi click ra ngoài chatBox
+        $(document).click(function (e) {
+            if (!$(e.target).closest('#chatBox').length && !$(e.target).is('#chatButton')) {
+                $('#chatBox').hide();
+            }
+        });
+
+        // Xử lý sự kiện khi nhấn phím Enter trong ô nhập tin nhắn
+        $('#messageText').keypress(function (e) {
+            if (e.which == 13) {
+                sendMessage();
+                e.preventDefault();
+            }
+        });
+
+        // Xử lý sự kiện khi click vào nút gửi tin nhắn
+        $('#sendMessageBtn').click(function () {
+            sendMessage();
+        });
+
+        // Hàm gửi tin nhắn
+        function sendMessage() {
+            var messageText = $('#messageText').val();
+            if (messageText.trim() === "") {
+                alert("Please enter a message.");
+                return;
+            }
+
+            console.log("Sending message: " + messageText);
+
+            $.ajax({
+                url: '/User/User_UI/ChatSirvice.aspx/SendMessage',
+                method: 'POST',
+                data: JSON.stringify({ messageText: messageText }),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    console.log(response);
+                    $('#messageText').val('');
+                    loadMessages();
+                },
+                error: function (error) {
+                    console.error("Error sending message:", error);
+                    alert("Error sending message: " + error.responseText);
+                }
+            });
+        }
+
+        // Hàm tải tin nhắn
+        function loadMessages() {
+            $.ajax({
+                url: '/User/User_UI/ChatSirvice.aspx/GetMessages',
+                method: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    var messages = response.d;
+                    $('#chatContent').empty();
+                    messages.forEach(function (msg) {
+                        var timestamp = formatTimestamp(msg.Timestamp);
+                        $('#chatContent').append('<div class="chat-message"><span class="sender">' + msg.SenderUsername + ':</span> ' + msg.MessageText + ' <span class="timestamp">[' + timestamp + ']</span></div>');
+                    });
+                },
+                error: function (error) {
+                    console.error("Error loading messages:", error);
+                }
+            });
+        }
+
+        // Hàm định dạng thời gian
+        function formatTimestamp(ticks) {
+            var date = new Date(parseInt(ticks.substr(6)));
+
+            var formattedDate = ('0' + date.getHours()).slice(-2) + ':' +
+                                ('0' + date.getMinutes()).slice(-2) + ':'
+
+            return formattedDate;
+        }
+
+        setInterval(loadMessages, 5000);
+        loadMessages();
+    });
+
+</script>
+</body>
+</html>

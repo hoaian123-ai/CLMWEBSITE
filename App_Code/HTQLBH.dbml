@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="HTQLBH" Class="HTQLBHDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=KHANHU-PC\BEMEO;Initial Catalog=HTQLBH;User ID=sa;Password=123;Integrated Security=False;" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="HTQLBHConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.ChiTietDonHang" Member="ChiTietDonHangs">
+    <Type Name="ChiTietDonHang">
+      <Column Name="ChiTietID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DonHangID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+      <Column Name="SoLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DonGia" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Association Name="DonHang_ChiTietDonHang" Member="DonHang" ThisKey="DonHangID" OtherKey="DonHangID" Type="DonHang" IsForeignKey="true" />
+      <Association Name="SanPham_ChiTietDonHang" Member="SanPham" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="SanPham" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ThongKe" Member="ThongKes">
+    <Type Name="ThongKe">
+      <Column Name="ThongKeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="LoaiThongKe" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="DuLieu" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ChiTietGioHang" Member="ChiTietGioHangs">
+    <Type Name="ChiTietGioHang">
+      <Column Name="ChiTietGioHangID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="GioHangID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+      <Column Name="SoLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DonGia" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="KichThuoc" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Association Name="GioHang_ChiTietGioHang" Member="GioHang" ThisKey="GioHangID" OtherKey="GioHangID" Type="GioHang" IsForeignKey="true" />
+      <Association Name="SanPham_ChiTietGioHang" Member="SanPham" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="SanPham" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ChiTietNhapHang" Member="ChiTietNhapHangs">
+    <Type Name="ChiTietNhapHang">
+      <Column Name="ChiTietNhapHangID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NhapHangID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+      <Column Name="SoLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DonGia" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Association Name="NhapHang_ChiTietNhapHang" Member="NhapHang" ThisKey="NhapHangID" OtherKey="NhapHangID" Type="NhapHang" IsForeignKey="true" />
+      <Association Name="SanPham_ChiTietNhapHang" Member="SanPham" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="SanPham" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DanhMucSanPham" Member="DanhMucSanPhams">
+    <Type Name="DanhMucSanPham">
+      <Column Name="DanhMucID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TenDanhMuc" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="ViTri" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="DanhMucSanPham_SanPham" Member="SanPhams" ThisKey="DanhMucID" OtherKey="DanhMucID" Type="SanPham" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DonHang" Member="DonHangs">
+    <Type Name="DonHang">
+      <Column Name="DonHangID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TaiKhoanID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NgayDatHang" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TrangThai" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="TongGiaTri" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="SoLuong" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Size" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+      <Column Name="TenKhach" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="NChar(15)" CanBeNull="true" />
+      <Column Name="Diachi" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="DuKienGiao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="DonHang_ChiTietDonHang" Member="ChiTietDonHangs" ThisKey="DonHangID" OtherKey="DonHangID" Type="ChiTietDonHang" />
+      <Association Name="DonHang_ThanhToan" Member="ThanhToans" ThisKey="DonHangID" OtherKey="DonHangID" Type="ThanhToan" />
+      <Association Name="TaiKhoan_DonHang" Member="TaiKhoan" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GioHang" Member="GioHangs">
+    <Type Name="GioHang">
+      <Column Name="GioHangID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TaiKhoanID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NgayTao" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TongTien" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5)" CanBeNull="true" />
+      <Column Name="SoLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="KichThuoc" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Association Name="GioHang_ChiTietGioHang" Member="ChiTietGioHangs" ThisKey="GioHangID" OtherKey="GioHangID" Type="ChiTietGioHang" />
+      <Association Name="SanPham_GioHang" Member="SanPham" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="SanPham" IsForeignKey="true" />
+      <Association Name="TaiKhoan_GioHang" Member="TaiKhoan" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HinhThucThanhToan" Member="HinhThucThanhToans">
+    <Type Name="HinhThucThanhToan">
+      <Column Name="HinhThucThanhToanID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TenHinhThuc" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="HinhThucThanhToan_ThanhToan" Member="ThanhToans" ThisKey="HinhThucThanhToanID" OtherKey="HinhThucThanhToanID" Type="ThanhToan" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LienHe" Member="LienHes">
+    <Type Name="LienHe">
+      <Column Name="LienHeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TaiKhoanID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Ten" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="SDT" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="TrangThai" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PhanHoi" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="TaiKhoan_LienHe" Member="TaiKhoan" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Messages" Member="Messages">
+    <Type Name="Message">
+      <Column Name="MessageID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SenderID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceiverID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MessageText" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Timestamp" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ReceiverType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SenderUsername" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="TaiKhoan_Message" Member="TaiKhoan" ThisKey="ReceiverID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+      <Association Name="TaiKhoan_Message1" Member="TaiKhoan1" ThisKey="SenderID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NhaCungCap" Member="NhaCungCaps">
+    <Type Name="NhaCungCap">
+      <Column Name="NhaCungCapID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TenNhaCungCap" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="DiaChi" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Association Name="NhaCungCap_NhapHang" Member="NhapHangs" ThisKey="NhaCungCapID" OtherKey="NhaCungCapID" Type="NhapHang" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NhapHang" Member="NhapHangs">
+    <Type Name="NhapHang">
+      <Column Name="NhapHangID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NhaCungCapID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NgayNhap" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="NhapHang_ChiTietNhapHang" Member="ChiTietNhapHangs" ThisKey="NhapHangID" OtherKey="NhapHangID" Type="ChiTietNhapHang" />
+      <Association Name="NhaCungCap_NhapHang" Member="NhaCungCap" ThisKey="NhaCungCapID" OtherKey="NhaCungCapID" Type="NhaCungCap" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PhanLoaiTaiKhoan" Member="PhanLoaiTaiKhoans">
+    <Type Name="PhanLoaiTaiKhoan">
+      <Column Name="TenLoaiTaiKhoan" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="LoaiTaiKhoanID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="PhanLoaiTaiKhoan_TaiKhoan" Member="TaiKhoans" ThisKey="LoaiTaiKhoanID" OtherKey="LoaiTaiKhoanID" Type="TaiKhoan" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SanPham" Member="SanPhams">
+    <Type Name="SanPham">
+      <Column Name="SanPhamID" Type="System.String" DbType="Char(5) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DanhMucID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="KieuDang" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="MauSac" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="TenSanPham" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="MoTa" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="Gia" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="SLTonKho" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HinhAnh" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="LuotXem" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DanhGia" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="KhuyenMai" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GiaGoc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PTGiam" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Hot" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="XuHuong" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="KichThuoc" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="LuotMua" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="SanPham_ChiTietDonHang" Member="ChiTietDonHangs" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="ChiTietDonHang" />
+      <Association Name="SanPham_ChiTietGioHang" Member="ChiTietGioHangs" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="ChiTietGioHang" />
+      <Association Name="SanPham_ChiTietNhapHang" Member="ChiTietNhapHangs" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="ChiTietNhapHang" />
+      <Association Name="SanPham_GioHang" Member="GioHangs" ThisKey="SanPhamID" OtherKey="SanPhamID" Type="GioHang" />
+      <Association Name="DanhMucSanPham_SanPham" Member="DanhMucSanPham" ThisKey="DanhMucID" OtherKey="DanhMucID" Type="DanhMucSanPham" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TaiKhoan" Member="TaiKhoans">
+    <Type Name="TaiKhoan">
+      <Column Name="TenDangNhap" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="MatKhau" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="LoaiTaiKhoanID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TaiKhoanID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DiaChi" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="TaiKhoan_DonHang" Member="DonHangs" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="DonHang" />
+      <Association Name="TaiKhoan_GioHang" Member="GioHangs" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="GioHang" />
+      <Association Name="TaiKhoan_LienHe" Member="LienHes" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="LienHe" />
+      <Association Name="TaiKhoan_Message" Member="Messages" ThisKey="TaiKhoanID" OtherKey="ReceiverID" Type="Message" />
+      <Association Name="TaiKhoan_Message1" Member="Messages1" ThisKey="TaiKhoanID" OtherKey="SenderID" Type="Message" />
+      <Association Name="TaiKhoan_ThongBao" Member="ThongBaos" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="ThongBao" />
+      <Association Name="PhanLoaiTaiKhoan_TaiKhoan" Member="PhanLoaiTaiKhoan" ThisKey="LoaiTaiKhoanID" OtherKey="LoaiTaiKhoanID" Type="PhanLoaiTaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TuKhoa" Member="TuKhoas">
+    <Type Name="TuKhoa">
+      <Column Name="IdTuKhoa" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="TenTuKhoa" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ViTri" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ThanhToan" Member="ThanhToans">
+    <Type Name="ThanhToan">
+      <Column Name="ThanhToanID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DonHangID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HinhThucThanhToanID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PTThanhToan" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="SoTien" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Association Name="DonHang_ThanhToan" Member="DonHang" ThisKey="DonHangID" OtherKey="DonHangID" Type="DonHang" IsForeignKey="true" />
+      <Association Name="HinhThucThanhToan_ThanhToan" Member="HinhThucThanhToan" ThisKey="HinhThucThanhToanID" OtherKey="HinhThucThanhToanID" Type="HinhThucThanhToan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ThongBao" Member="ThongBaos">
+    <Type Name="ThongBao">
+      <Column Name="ThongBaoID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="NgayGui" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TaiKhoanID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="TaiKhoan_ThongBao" Member="TaiKhoan" ThisKey="TaiKhoanID" OtherKey="TaiKhoanID" Type="TaiKhoan" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
